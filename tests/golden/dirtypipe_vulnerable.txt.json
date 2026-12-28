@@ -1,0 +1,72 @@
+{
+  "os": "linux",
+  "total": 1,
+  "findings": [
+    {
+      "type": "kernel_exploit",
+      "severity": "CRITICAL",
+      "cve": "CVE-2022-0847",
+      "name": "DirtyPipe",
+      "commands": [
+        "# DirtyPipe (CVE-2022-0847) — search GitHub for 'CVE-2022-0847 dirty_pipe.c' PoC",
+        "gcc dirty_pipe.c -o dirty_pipe",
+        "./dirty_pipe /usr/bin/su   # or any world-readable SUID binary on the target"
+      ],
+      "primary_command": [
+        "gcc dirty_pipe.c -o dirty_pipe",
+        "./dirty_pipe /usr/bin/su   # or any world-readable SUID binary on the target"
+      ],
+      "other_commands": [
+        "# DirtyPipe (CVE-2022-0847) — search GitHub for 'CVE-2022-0847 dirty_pipe.c' PoC"
+      ],
+      "certainty": "needs-check",
+      "mitre_attack": "T1068 - Exploitation for Privilege Escalation",
+      "cis_control": "CIS Control 7.3 - Perform Automated Operating System Patch Management"
+    }
+  ],
+  "schema_version": 2,
+  "tool_version": "1.0.0",
+  "coverage": {
+    "sections_parsed": 2,
+    "modules_total": 30,
+    "modules_matched": 1,
+    "modules_without_section": [
+      "sudo",
+      "sudo_cve",
+      "suid",
+      "capabilities",
+      "doas",
+      "cron",
+      "writable_cron",
+      "writable_passwd",
+      "shadow_readable",
+      "path_hijack",
+      "groups",
+      "pythonpath",
+      "ld_preload",
+      "nfs",
+      "systemd_service",
+      "logrotate",
+      "mysql_udf",
+      "docker_sock",
+      "credentials",
+      "wildcard_injection",
+      "motd_writable",
+      "lxd_group",
+      "docker_group",
+      "tmux_socket",
+      "service_binary",
+      "ssh_keys",
+      "screen_exploit",
+      "writable_cron_d",
+      "writable_exec_script"
+    ],
+    "truncated_suspicion": false
+  },
+  "gtfobins": {
+    "source": "",
+    "snapshot_date": "",
+    "entries": 426,
+    "notes": ""
+  }
+}

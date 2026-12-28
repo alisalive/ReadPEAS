@@ -1,0 +1,24 @@
+[package]
+name = "readpeas"
+version = "1.0.0"
+edition = "2021"
+description = "LinPEAS dump -> prioritized, evidence-checked privesc next step (offline, Rust)."
+license = "MIT"
+
+[[bin]]
+name = "readpeas"
+path = "src/main.rs"
+
+[lib]
+name = "readpeas"
+path = "src/lib.rs"
+
+[dependencies]
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true

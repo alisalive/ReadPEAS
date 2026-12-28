@@ -1,0 +1,101 @@
+{
+  "os": "linux",
+  "total": 2,
+  "findings": [
+    {
+      "type": "ssh_keys",
+      "severity": "HIGH",
+      "key_path": "/opt/id_rsa.bak",
+      "encrypted": null,
+      "commands": [
+        "cat /opt/id_rsa.bak",
+        "# Transfer to attacker machine, then:",
+        "chmod 600 id_rsa.bak",
+        "ssh -i id_rsa.bak <user>@<target>",
+        "# Or: ssh -i id_rsa.bak root@<target>"
+      ],
+      "primary_command": [
+        "cat /opt/id_rsa.bak",
+        "chmod 600 id_rsa.bak"
+      ],
+      "other_commands": [
+        "# Transfer to attacker machine, then:",
+        "ssh -i id_rsa.bak <user>@<target>",
+        "# Or: ssh -i id_rsa.bak root@<target>"
+      ],
+      "certainty": "certain",
+      "mitre_attack": "T1552.001 - Credentials In Files",
+      "cis_control": "CIS Control 5.2 - Use Unique Passwords"
+    },
+    {
+      "type": "ssh_keys",
+      "severity": "HIGH",
+      "key_path": "/home/user/.ssh/id_rsa",
+      "encrypted": null,
+      "commands": [
+        "cat /home/user/.ssh/id_rsa",
+        "# Transfer to attacker machine, then:",
+        "chmod 600 id_rsa",
+        "ssh -i id_rsa <user>@<target>",
+        "# Or: ssh -i id_rsa root@<target>"
+      ],
+      "primary_command": [
+        "cat /home/user/.ssh/id_rsa",
+        "chmod 600 id_rsa"
+      ],
+      "other_commands": [
+        "# Transfer to attacker machine, then:",
+        "ssh -i id_rsa <user>@<target>",
+        "# Or: ssh -i id_rsa root@<target>"
+      ],
+      "certainty": "certain",
+      "mitre_attack": "T1552.001 - Credentials In Files",
+      "cis_control": "CIS Control 5.2 - Use Unique Passwords"
+    }
+  ],
+  "schema_version": 2,
+  "tool_version": "1.0.0",
+  "coverage": {
+    "sections_parsed": 1,
+    "modules_total": 30,
+    "modules_matched": 1,
+    "modules_without_section": [
+      "sudo",
+      "sudo_cve",
+      "suid",
+      "capabilities",
+      "doas",
+      "cron",
+      "writable_cron",
+      "writable_passwd",
+      "shadow_readable",
+      "path_hijack",
+      "groups",
+      "pythonpath",
+      "ld_preload",
+      "nfs",
+      "systemd_service",
+      "logrotate",
+      "mysql_udf",
+      "docker_sock",
+      "credentials",
+      "wildcard_injection",
+      "motd_writable",
+      "lxd_group",
+      "docker_group",
+      "tmux_socket",
+      "service_binary",
+      "screen_exploit",
+      "writable_cron_d",
+      "writable_exec_script",
+      "kernel_exploit"
+    ],
+    "truncated_suspicion": false
+  },
+  "gtfobins": {
+    "source": "",
+    "snapshot_date": "",
+    "entries": 426,
+    "notes": ""
+  }
+}

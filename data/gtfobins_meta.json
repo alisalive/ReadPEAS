@@ -1,0 +1,5 @@
+{
+  "source": "https://gtfobins.github.io (offline snapshot carried over from the original ReadPEAS data/gtfobins.json)",
+  "snapshot_date": "2026-12-28",
+  "notes": "Offline snapshot of 426 GTFOBins entries. GTFOBins changes upstream; verify a binary's current functions at gtfobins.github.io or refresh data/gtfobins.json. Entries are matched by binary basename (with version-suffix normalization) — a match does not guarantee the sudoers rule allows the needed flags (see the sudo argument-compatibility check)."
+}

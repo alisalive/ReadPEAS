@@ -1,0 +1,32 @@
+//! Per-section privilege-escalation analyzers (ported 1:1 from the Python modules).
+
+pub mod capabilities;
+pub mod credentials;
+pub mod cron;
+pub mod doas;
+pub mod docker_group;
+pub mod docker_sock;
+pub mod groups;
+pub mod kernel_exploit;
+pub mod ld_preload;
+pub mod logrotate;
+pub mod lxd_group;
+pub mod motd_writable;
+pub mod mysql_udf;
+pub mod nfs;
+pub mod path_hijack;
+pub mod pythonpath;
+pub mod screen_exploit;
+pub mod shadow_readable;
+pub mod service_binary;
+pub mod ssh_keys;
+pub mod sudo;
+pub mod sudo_cve;
+pub mod suid;
+pub mod systemd_service;
+pub mod tmux_socket;
+pub mod wildcard_injection;
+pub mod writable_cron;
+pub mod writable_cron_d;
+pub mod writable_exec_script;
+pub mod writable_passwd;

@@ -1,0 +1,221 @@
+{
+  "os": "linux",
+  "total": 12,
+  "findings": [
+    {
+      "type": "suid",
+      "severity": "CRITICAL",
+      "binary": "capsh",
+      "full_path": "/sbin/capsh",
+      "matched_as": "capsh",
+      "commands": [
+        "/sbin/capsh --gid=0 --uid=0 --"
+      ],
+      "primary_command": [
+        "/sbin/capsh --gid=0 --uid=0 --"
+      ],
+      "other_commands": [],
+      "certainty": "certain",
+      "mitre_attack": "T1548.001 - Setuid and Setgid",
+      "cis_control": "CIS Control 5.4 - Restrict Administrator Privileges to Dedicated Administrator Accounts"
+    },
+    {
+      "type": "suid",
+      "severity": "CRITICAL",
+      "binary": "bash",
+      "full_path": "/bin/bash",
+      "matched_as": "bash",
+      "commands": [
+        "/bin/bash -p -c 'echo \"$(</path/to/input-file)\"'",
+        "/bin/bash -p -c 'echo DATA >/path/to/output-file'",
+        "/bin/bash -p"
+      ],
+      "primary_command": [
+        "/bin/bash -p -c 'echo \"$(</path/to/input-file)\"'"
+      ],
+      "other_commands": [
+        "/bin/bash -p -c 'echo DATA >/path/to/output-file'",
+        "/bin/bash -p"
+      ],
+      "certainty": "certain",
+      "mitre_attack": "T1548.001 - Setuid and Setgid",
+      "cis_control": "CIS Control 5.4 - Restrict Administrator Privileges to Dedicated Administrator Accounts"
+    },
+    {
+      "type": "suid",
+      "severity": "CRITICAL",
+      "binary": "bash",
+      "full_path": "/var/lib/docker/overlay2/c41d5854e43bd996e128d647cb526b73d04c9ad6325201c85f73fdba372cb2f1/merged/bin/bash",
+      "matched_as": "bash",
+      "non_standard": true,
+      "commands": [
+        "/var/lib/docker/overlay2/c41d5854e43bd996e128d647cb526b73d04c9ad6325201c85f73fdba372cb2f1/merged/bin/bash -p",
+        "/var/lib/docker/overlay2/c41d5854e43bd996e128d647cb526b73d04c9ad6325201c85f73fdba372cb2f1/merged/bin/bash",
+        "/var/lib/docker/overlay2/c41d5854e43bd996e128d647cb526b73d04c9ad6325201c85f73fdba372cb2f1/merged/bin/bash -p -c 'echo \"$(</path/to/input-file)\"'",
+        "/var/lib/docker/overlay2/c41d5854e43bd996e128d647cb526b73d04c9ad6325201c85f73fdba372cb2f1/merged/bin/bash -p -c 'echo DATA >/path/to/output-file'",
+        "/var/lib/docker/overlay2/c41d5854e43bd996e128d647cb526b73d04c9ad6325201c85f73fdba372cb2f1/merged/bin/bash -p"
+      ],
+      "primary_command": [
+        "/var/lib/docker/overlay2/c41d5854e43bd996e128d647cb526b73d04c9ad6325201c85f73fdba372cb2f1/merged/bin/bash -p"
+      ],
+      "other_commands": [
+        "/var/lib/docker/overlay2/c41d5854e43bd996e128d647cb526b73d04c9ad6325201c85f73fdba372cb2f1/merged/bin/bash",
+        "/var/lib/docker/overlay2/c41d5854e43bd996e128d647cb526b73d04c9ad6325201c85f73fdba372cb2f1/merged/bin/bash -p -c 'echo \"$(</path/to/input-file)\"'",
+        "/var/lib/docker/overlay2/c41d5854e43bd996e128d647cb526b73d04c9ad6325201c85f73fdba372cb2f1/merged/bin/bash -p -c 'echo DATA >/path/to/output-file'"
+      ],
+      "certainty": "certain",
+      "mitre_attack": "T1548.001 - Setuid and Setgid",
+      "cis_control": "CIS Control 5.4 - Restrict Administrator Privileges to Dedicated Administrator Accounts"
+    },
+    {
+      "type": "suid",
+      "severity": "HIGH",
+      "binary": "chfn",
+      "full_path": "/usr/bin/chfn",
+      "note": "Unknown SUID binary — investigate manually, may call system commands without full path (PATH hijack risk)",
+      "commands": [
+        "# Unknown SUID binary — investigate manually, may call system commands without full path (PATH hijack risk)",
+        "strings /usr/bin/chfn  # look for relative command calls without full path",
+        "ltrace /usr/bin/chfn 2>/dev/null | head -20  # trace library/system calls"
+      ],
+      "primary_command": [],
+      "other_commands": [
+        "# Unknown SUID binary — investigate manually, may call system commands without full path (PATH hijack risk)",
+        "strings /usr/bin/chfn  # look for relative command calls without full path",
+        "ltrace /usr/bin/chfn 2>/dev/null | head -20  # trace library/system calls"
+      ],
+      "certainty": "needs-check",
+      "mitre_attack": "T1548.001 - Setuid and Setgid",
+      "cis_control": "CIS Control 5.4 - Restrict Administrator Privileges to Dedicated Administrator Accounts"
+    },
+    {
+      "type": "suid",
+      "severity": "INFO",
+      "binary": "gpasswd",
+      "full_path": "/usr/bin/gpasswd",
+      "commands": [],
+      "primary_command": [],
+      "other_commands": [],
+      "certainty": "needs-check",
+      "mitre_attack": "T1548.001 - Setuid and Setgid",
+      "cis_control": "CIS Control 5.4 - Restrict Administrator Privileges to Dedicated Administrator Accounts"
+    },
+    {
+      "type": "suid",
+      "severity": "INFO",
+      "binary": "passwd",
+      "full_path": "/usr/bin/passwd",
+      "commands": [],
+      "primary_command": [],
+      "other_commands": [],
+      "certainty": "needs-check",
+      "mitre_attack": "T1548.001 - Setuid and Setgid",
+      "cis_control": "CIS Control 5.4 - Restrict Administrator Privileges to Dedicated Administrator Accounts"
+    },
+    {
+      "type": "suid",
+      "severity": "INFO",
+      "binary": "chsh",
+      "full_path": "/usr/bin/chsh",
+      "commands": [],
+      "primary_command": [],
+      "other_commands": [],
+      "certainty": "needs-check",
+      "mitre_attack": "T1548.001 - Setuid and Setgid",
+      "cis_control": "CIS Control 5.4 - Restrict Administrator Privileges to Dedicated Administrator Accounts"
+    },
+    {
+      "type": "suid",
+      "severity": "INFO",
+      "binary": "newgrp",
+      "full_path": "/usr/bin/newgrp",
+      "commands": [],
+      "primary_command": [],
+      "other_commands": [],
+      "certainty": "needs-check",
+      "mitre_attack": "T1548.001 - Setuid and Setgid",
+      "cis_control": "CIS Control 5.4 - Restrict Administrator Privileges to Dedicated Administrator Accounts"
+    },
+    {
+      "type": "suid",
+      "severity": "INFO",
+      "binary": "mount",
+      "full_path": "/bin/mount",
+      "commands": [],
+      "primary_command": [],
+      "other_commands": [],
+      "certainty": "needs-check",
+      "mitre_attack": "T1548.001 - Setuid and Setgid",
+      "cis_control": "CIS Control 5.4 - Restrict Administrator Privileges to Dedicated Administrator Accounts"
+    },
+    {
+      "type": "suid",
+      "severity": "INFO",
+      "binary": "umount",
+      "full_path": "/bin/umount",
+      "commands": [],
+      "primary_command": [],
+      "other_commands": [],
+      "certainty": "needs-check",
+      "mitre_attack": "T1548.001 - Setuid and Setgid",
+      "cis_control": "CIS Control 5.4 - Restrict Administrator Privileges to Dedicated Administrator Accounts"
+    },
+    {
+      "type": "suid",
+      "severity": "INFO",
+      "binary": "su",
+      "full_path": "/bin/su",
+      "commands": [],
+      "primary_command": [],
+      "other_commands": [],
+      "certainty": "needs-check",
+      "mitre_attack": "T1548.001 - Setuid and Setgid",
+      "cis_control": "CIS Control 5.4 - Restrict Administrator Privileges to Dedicated Administrator Accounts"
+    },
+    {
+      "type": "suid",
+      "severity": "INFO",
+      "binary": "",
+      "full_path": "/",
+      "commands": [],
+      "primary_command": [],
+      "other_commands": [],
+      "certainty": "needs-check",
+      "mitre_attack": "T1548.001 - Setuid and Setgid",
+      "cis_control": "CIS Control 5.4 - Restrict Administrator Privileges to Dedicated Administrator Accounts"
+    }
+  ],
+  "schema_version": 2,
+  "tool_version": "1.0.0",
+  "coverage": {
+    "sections_parsed": 23,
+    "modules_total": 30,
+    "modules_matched": 13,
+    "modules_without_section": [
+      "sudo",
+      "sudo_cve",
+      "doas",
+      "cron",
+      "writable_cron",
+      "path_hijack",
+      "pythonpath",
+      "ld_preload",
+      "systemd_service",
+      "logrotate",
+      "mysql_udf",
+      "wildcard_injection",
+      "motd_writable",
+      "tmux_socket",
+      "service_binary",
+      "ssh_keys",
+      "writable_exec_script"
+    ],
+    "truncated_suspicion": false
+  },
+  "gtfobins": {
+    "source": "",
+    "snapshot_date": "",
+    "entries": 426,
+    "notes": ""
+  }
+}

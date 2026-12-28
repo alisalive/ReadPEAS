@@ -1,8 +1,3 @@
-__pycache__/
-*.pyc
-*.egg-info/
-build/
-dist/
-.pytest_cache/
-CLAUDE.md
-.claude/
+/target/
+.env
+*.log
